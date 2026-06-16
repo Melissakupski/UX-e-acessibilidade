@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital para Idosos - Fácil e Seguro</title>
+    <!-- Tailwind CSS para estilização moderna e rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para ícones bonitos e acessíveis -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col transition-all duration-150">
+
+    <!-- BARRA DE ACESSIBILIDADE SUPERIOR -->
+    <div class="bg-slate-900 text-white py-3 px-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-4xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-lg md:text-xl">🛡️ Internet Segura</span>
+                <span class="text-xs md:text-sm bg-blue-700 px-2 py-1 rounded font-semibold">Modo Facilitado</span>
+            </div>
+            
+            <!-- Controles de Acessibilidade -->
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Tamanho do Texto -->
+                <div class="flex items-center bg-slate-800 rounded-lg p-1 border border-slate-700">
+                    <span class="text-xs px-2 font-medium text-slate-300">Letra:</span>
+                    <button onclick="changeFontSize('dec')" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 rounded text-lg font-bold accessible-outline" aria-label="Diminuir tamanho da letra">A-</button>
+                    <button onclick="changeFontSize('reset')" class="px-3 py-1 mx-1 bg-slate-700 hover:bg-slate-600 rounded text-sm accessible-outline" aria-label="Tamanho de letra normal">Normal</button>
+                    <button onclick="changeFontSize('inc')" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 rounded text-lg font-bold accessible-outline" aria-label="Aumentar tamanho da letra">A+</button>
+                </div>
+
+                <!-- Alto Contraste -->
+                <button onclick="toggleHighContrast()" class="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-lg border border-slate-700 text-sm font-semibold accessible-outline" aria-label="Alternar alto contraste">
+                    <i data-lucide="contrast" class="w-5 h-5"></i>
+                    <span>Contraste</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO PRINCIPAL -->
+    <header class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-12 px-4 text-center shadow-lg">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-black mb-4 leading-tight">Aprenda a se proteger na Internet de forma simples!</h1>
+            <p class="text-xl md:text-2xl text-blue-100 font-medium">Dicas práticas, explicações fáceis e um simulador para você treinar e nunca cair em golpes.</p>
+        </div>
+    </header>
+
+    <!-- MENU DE NAVEGAÇÃO RÁPIDA -->
+    <nav class="max-w-4xl mx-auto w-full px-4 mt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <a href="#dicas" class="flex items-center justify-center gap-3 bg-white p-4 rounded-xl shadow-sm border-2 border-blue-100 hover:border-blue-500 text-center font-bold text-lg text-blue-900 accessible-outline">
+                <i data-lucide="shield-check" class="w-6 h-6 text-blue-600"></i> Dicas de Segurança
+            </a>
+            <a href="#simulador" class="flex items-center justify-center gap-3 bg-white p-4 rounded-xl shadow-sm border-2 border-blue-100 hover:border-blue-500 text-center font-bold text-lg text-blue-900 accessible-outline">
+                <i data-lucide="gamepad-2" class="w-6 h-6 text-blue-600"></i> Treino Antigolpe (Jogo)
+            </a>
+            <a href="#emergencia" class="flex items-center justify-center gap-3 bg-white p-4 rounded-xl shadow-sm border-2 border-red-100 hover:border-red-500 text-center font-bold text-lg text-red-700 accessible-outline">
+                <i data-lucide="phone-call" class="w-6 h-6 text-red-600"></i> Fui Vítima, e Agora?
+            </a>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-8 space-y-12">
+
+        <!-- SEÇÃO 1: AS DICAS DE OURO -->
+        <section id="dicas" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-blue-600 text-white p-2 rounded-lg">
+                    <i data-lucide="book-open" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-blue-900">Dicas Importantes para o Dia a Dia</h2>
+            </div>
+
+            <!-- Lista Acordeão de Dicas de Fácil Leitura -->
+            <div class="space-y-4">
+                
+                <!-- Dica 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <button onclick="toggleAccordion('dica-1')" class="w-full text-left p-5 md:p-6 flex justify-between items-center bg-blue-50/50 hover:bg-blue-50 transition-colors accessible-outline" aria-expanded="false" aria-controls="content-1">
+                        <span class="font-bold text-lg md:text-xl text-blue-900 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0 text-sm">1</span>
+                            O Golpe da Mensagem de Parente (WhatsApp)
+                        </span>
+                        <i id="icon-dica-1" data-lucide="chevron-down" class="w-6 h-6 text-blue-600 transition-transform"></i>
+                    </button>
+                    <div id="content-1" class="hidden p-6 border-t border-slate-100 space-y-4 text-lg">
+                        <p class="font-semibold text-slate-700">Como funciona o golpe:</p>
+                        <p class="text-slate-600">Alguém entra em contato dizendo que é seu filho, neto ou parente próximo usando um <strong class="text-red-600">número de telefone novo</strong>. Eles dizem que o celular antigo quebrou e pedem dinheiro emprestado ou pagamento urgente de alguma conta.</p>
+                        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                            <p class="font-bold text-green-800">🛡️ Regra de Ouro para se proteger:</p>
+                            <p class="text-green-950 mt-1">Antes de enviar qualquer quantia ou fazer PIX, faça uma ligação comum ou de vídeo para o número antigo do seu parente, ou para outra pessoa da família para confirmar se a história é real!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dica 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <button onclick="toggleAccordion('dica-2')" class="w-full text-left p-5 md:p-6 flex justify-between items-center bg-blue-50/50 hover:bg-blue-50 transition-colors accessible-outline" aria-expanded="false" aria-controls="content-2">
+                        <span class="font-bold text-lg md:text-xl text-blue-900 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0 text-sm">2</span>
+                            Ligações Falsas do Banco e Gerente
+                        </span>
+                        <i id="icon-dica-2" data-lucide="chevron-down" class="w-6 h-6 text-blue-600 transition-transform"></i>
+                    </button>
+                    <div id="content-2" class="hidden p-6 border-t border-slate-100 space-y-4 text-lg">
+                        <p class="font-semibold text-slate-700">Como funciona o golpe:</p>
+                        <p class="text-slate-600">Você recebe uma ligação de alguém muito educado dizendo ser do seu banco. Eles afirmam que houve uma compra suspeita no seu cartão e que você precisa confirmar seus dados, senha ou fazer uma transferência para "cancelar" a transação.</p>
+                        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                            <p class="font-bold text-green-800">🛡️ Regra de Ouro para se proteger:</p>
+                            <p class="text-green-950 mt-1">Desligue o telefone imediatamente. O banco **nunca** liga pedindo senhas, códigos de confirmação ou exigindo que você transfira dinheiro para cancelar fraudes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dica 3 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <button onclick="toggleAccordion('dica-3')" class="w-full text-left p-5 md:p-6 flex justify-between items-center bg-blue-50/50 hover:bg-blue-50 transition-colors accessible-outline" aria-expanded="false" aria-controls="content-3">
+                        <span class="font-bold text-lg md:text-xl text-blue-900 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0 text-sm">3</span>
+                            Como Criar uma Senha Forte e Memorável
+                        </span>
+                        <i id="icon-dica-3" data-lucide="chevron-down" class="w-6 h-6 text-blue-600 transition-transform"></i>
+                    </button>
+                    <div id="content-3" class="hidden p-6 border-t border-slate-100 space-y-4 text-lg">
+                        <p class="font-semibold text-slate-700">O perigo das senhas simples:</p>
+                        <p class="text-slate-600">Usar datas de nascimento, nomes de netos ou sequências fáceis como "123456" torna muito fácil para os golpistas invadirem suas redes sociais e contas bancárias.</p>
+                        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                            <p class="font-bold text-green-800">🛡️ Regra de Ouro para se proteger:</p>
+                            <p class="text-green-950 mt-1">Crie senhas usando frases curtas e junte com números. Por exemplo: em vez de "maria123", use algo como <strong class="text-blue-800">"CafeComBolo-2026"</strong>. Fica fácil de lembrar e muito difícil de descobrirem!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dica 4 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <button onclick="toggleAccordion('dica-4')" class="w-full text-left p-5 md:p-6 flex justify-between items-center bg-blue-50/50 hover:bg-blue-50 transition-colors accessible-outline" aria-expanded="false" aria-controls="content-4">
+                        <span class="font-bold text-lg md:text-xl text-blue-900 flex items-center gap-3">
+                            <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0 text-sm">4</span>
+                            Links suspeitos em Mensagens (SMS/WhatsApp)
+                        </span>
+                        <i id="icon-dica-4" data-lucide="chevron-down" class="w-6 h-6 text-blue-600 transition-transform"></i>
+                    </button>
+                    <div id="content-4" class="hidden p-6 border-t border-slate-100 space-y-4 text-lg">
+                        <p class="font-semibold text-slate-700">Como funciona o golpe:</p>
+                        <p class="text-slate-600">Mensagens sobre "revisão de aposentadoria", "ganhou um prêmio de R$ 5.000" ou "rastreamento de encomenda dos Correios" que vêm acompanhadas de um link azul para clicar.</p>
+                        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                            <p class="font-bold text-green-800">🛡️ Regra de Ouro para se proteger:</p>
+                            <p class="text-green-950 mt-1">Evite clicar em qualquer link azul enviado por números desconhecidos. Em caso de dúvidas sobre INSS, vá direto ao aplicativo oficial do "Meu INSS" ou peça ajuda a um familiar de confiança.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: SIMULADOR DE COMBATE A GOLPES (O JOGO) -->
+        <section id="simulador" class="scroll-mt-24 bg-white rounded-3xl p-6 md:p-8 shadow-md border-2 border-blue-200">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="bg-amber-100 text-amber-800 text-sm md:text-base px-3 py-1.5 rounded-full font-bold uppercase tracking-wider">Desafio Interativo</span>
+                <h2 class="text-3xl md:text-4xl font-black text-blue-950 mt-2">Treino Antigolpe</h2>
+                <p class="text-lg md:text-xl text-slate-600 mt-2">Você saberia identificar uma armadilha? Teste suas habilidades respondendo às simulações abaixo!</p>
+            </div>
+
+            <!-- Container do Jogo -->
+            <div id="game-container" class="bg-slate-50 rounded-2xl p-6 border border-slate-200 min-h-[300px] flex flex-col justify-between">
+                <!-- Tela Inicial / Placar -->
+                <div class="flex justify-between items-center border-b border-slate-200 pb-4 mb-4">
+                    <span class="text-lg font-bold text-slate-600" id="game-progress">Pergunta: 1 de 5</span>
+                    <span class="text-lg font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full" id="game-score">Acertos: 0</span>
+                </div>
+
+                <!-- Pergunta / Cenário -->
+                <div id="scenario-box" class="space-y-4 my-4">
+                    <!-- Tipo de simulação (Simulando celular) -->
+                    <div class="bg-white rounded-xl border shadow-sm max-w-md mx-auto overflow-hidden">
+                        <!-- Topo do "celular" simulado -->
+                        <div class="bg-emerald-600 text-white px-4 py-2 flex items-center justify-between text-sm font-semibold">
+                            <span class="flex items-center gap-1">🟢 WhatsApp de Desconhecido</span>
+                            <span>Agora</span>
+                        </div>
+                        <!-- Corpo da mensagem -->
+                        <div class="p-4 space-y-3" id="message-body">
+                            <!-- Inserido dinamicamente via JS -->
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-800 text-center mt-6" id="question-text">
+                        Esta mensagem é segura ou é um golpe?
+                    </h3>
+                </div>
+
+                <!-- Botões de Opção -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6" id="action-buttons">
+                    <button onclick="checkAnswer(false)" class="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xl font-bold py-4 px-6 rounded-2xl shadow-md transition-all active:scale-95 accessible-outline">
+                        <i data-lucide="alert-triangle" class="w-6 h-6"></i> É GOLPE! Perigoso
+                    </button>
+                    <button onclick="checkAnswer(true)" class="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-xl font-bold py-4 px-6 rounded-2xl shadow-md transition-all active:scale-95 accessible-outline">
+                        <i data-lucide="check-circle" class="w-6 h-6"></i> É SEGURO / Confiar
+                    </button>
+                </div>
+
+                <!-- Feedback / Resposta -->
+                <div id="feedback-box" class="hidden mt-6 p-5 rounded-xl border-2 space-y-3">
+                    <h4 class="text-xl font-black" id="feedback-title">Correto!</h4>
+                    <p class="text-lg" id="feedback-desc">Explicação aqui.</p>
+                    <button onclick="nextQuestion()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl text-lg flex items-center gap-2 mx-auto accessible-outline">
+                        Próxima Pergunta <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: CENTRAL DE EMERGÊNCIA -->
+        <section id="emergencia" class="scroll-mt-24 bg-red-50 border-2 border-red-200 rounded-3xl p-6 md:p-8 shadow-sm">
+            <div class="flex items-start gap-4 mb-6">
+                <div class="bg-red-600 text-white p-3 rounded-2xl shrink-0">
+                    <i data-lucide="alert-octagon" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-red-950">Caí em um Golpe, o que fazer agora?</h2>
+                    <p class="text-lg text-red-800 mt-1">Não se sinta envergonhado(a). Os golpistas são profissionais em enganar as pessoas. Siga estes passos rápidos para minimizar os danos:</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Passo 1 -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-red-100 flex gap-4">
+                    <div class="bg-red-100 text-red-700 rounded-full w-10 h-10 flex items-center justify-center font-bold text-xl shrink-0">1</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-1">Fale com seu Banco</h3>
+                        <p class="text-slate-600 text-base">Se enviou dinheiro ou passou dados bancários, ligue imediatamente para a central oficial do seu banco ou vá a uma agência pedir o bloqueio e devolução preventiva (mecanismo especial de devolução do PIX).</p>
+                    </div>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-red-100 flex gap-4">
+                    <div class="bg-red-100 text-red-700 rounded-full w-10 h-10 flex items-center justify-center font-bold text-xl shrink-0">2</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-1">Faça um Boletim de Ocorrência (B.O.)</h3>
+                        <p class="text-slate-600 text-base">Vá à Delegacia mais próxima ou acesse o site da Polícia Civil do seu Estado para fazer o B.O. pela internet. Peça a ajuda de um amigo ou familiar.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-red-100 flex gap-4">
+                    <div class="bg-red-100 text-red-700 rounded-full w-10 h-10 flex items-center justify-center font-bold text-xl shrink-0">3</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-1">Avisar a Família e Amigos</h3>
+                        <p class="text-slate-600 text-base">Se roubaram sua conta de WhatsApp ou rede social, peça para as pessoas próximas não aceitarem pedidos de dinheiro vindos de você.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-red-100 flex gap-4">
+                    <div class="bg-red-100 text-red-700 rounded-full w-10 h-10 flex items-center justify-center font-bold text-xl shrink-0">4</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-1">Trocar as Senhas</h3>
+                        <p class="text-slate-600 text-base">Se você compartilhou sua senha, mude-a imediatamente de outro aparelho seguro ou computador para evitar novos acessos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões Importantes de Ajuda -->
+            <div class="mt-8 pt-6 border-t border-red-200 flex flex-wrap gap-4 justify-center">
+                <a href="tel:190" class="flex items-center gap-2 bg-red-700 hover:bg-red-800 text-white font-black px-6 py-4 rounded-xl text-xl shadow-md accessible-outline">
+                    <i data-lucide="phone" class="w-6 h-6 animate-pulse"></i> Ligar para Polícia (190)
+                </a>
+                <a href="tel:100" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-950 text-white font-black px-6 py-4 rounded-xl text-xl shadow-md accessible-outline">
+                    <i data-lucide="life-buoy" class="w-6 h-6"></i> Disque Direitos Humanos (100)
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-slate-900 text-slate-300 py-10 px-4 mt-12 text-center border-t border-slate-800">
+        <div class="max-w-2xl mx-auto space-y-4">
+            <p class="text-lg font-bold text-white">🛡️ Internet Segura - Desenvolvido com carinho para a Melhor Idade</p>
+            <p class="text-sm">A internet é maravilhosa para nos manter conectados e informados. Com as precauções certas, você pode navegar com total tranquilidade!</p>
+            <div class="text-xs text-slate-500 pt-4">
+                Lembre-se: em caso de dúvidas, não faça transações sozinho(a). Peça sempre ajuda a alguém de confiança.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERATIVIDADES JAVASCRIPT -->
+    <script>
+        // Inicialização de ícones Lucide
+        lucide.createIcons();
+
+        // Variável de controle do tamanho da fonte
+        let fontScale = 1.0;
+        const bodyElement = document.body;
+
+        function changeFontSize(action) {
+            if (action === 'inc' && fontScale < 1.4) {
+                fontScale += 0.1;
+            } else if (action === 'dec' && fontScale > 0.8) {
+                fontScale -= 0.1;
+            } else if (action === 'reset') {
+                fontScale = 1.0;
+            }
+            
+            // Aplica escala proporcional a tamanhos chave
+            bodyElement.style.fontSize = `${fontScale * 100}%`;
+        }
+
+        // Alternar Alto Contraste
+        function toggleHighContrast() {
+            bodyElement.classList.toggle('high-contrast');
+        }
+
+        // Acordeão de Dicas
+        function toggleAccordion(id) {
+            const content = document.getElementById(id.replace('dica-', 'content-'));
+            const button = document.querySelector(`[aria-controls="${content.id}"]`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+            
+            // Fecha todos antes de abrir (opcional, melhora foco do idoso)
+            // Se preferir deixar acumular, pode remover este trecho
+            document.querySelectorAll('[id^="content-"]').forEach(el => {
+                if(el.id !== content.id) {
+                    el.classList.add('hidden');
+                    const btn = document.querySelector(`[aria-controls="${el.id}"]`);
+                    btn.setAttribute('aria-expanded', 'false');
+                    const ic = document.getElementById(`icon-${btn.id}`);
+                    if(ic) ic.style.transform = 'rotate(0deg)';
+                }
+            });
+
+            if (isExpanded) {
+                content.classList.add('hidden');
+                button.setAttribute('aria-expanded', 'false');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.remove('hidden');
+                button.setAttribute('aria-expanded', 'true');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- SISTEMA DO JOGO (SIMULADOR DE COMBATE A GOLPES) ---
+        const scenarios = [
+            {
+                message: `<div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg text-lg border border-emerald-100">
+                            Olá, mãe! Meu celular antigo quebrou e tive que comprar outro de urgência. Anota meu número novo aí. 
+                          </div>
+                          <div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg text-lg border border-emerald-100">
+                            Preciso pagar uma conta hoje de R$ 980 reais mas meu aplicativo do banco não tá abrindo no telefone novo. Você consegue fazer esse PIX pra mim? Eu te pago amanhã sem falta! 🥺🙏
+                          </div>`,
+                isSafe: false,
+                explanation: "Isso é um GOLPE clássico do WhatsApp! Bandidos fingem ser seus filhos ou parentes para roubar dinheiro. Nunca envie dinheiro ou PIX sem antes telefonar no número antigo do seu parente e conversar por voz com ele!"
+            },
+            {
+                message: `<div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg text-lg border border-emerald-100">
+                            Seu Banco Alerta: Compra no valor de R$ 3.490 aprovada em loja de departamento parceira. Se você não reconhece essa compra, ligue IMEDIATAMENTE para nossa central de fraudes no número 0800-000-1111.
+                          </div>`,
+                isSafe: false,
+                explanation: "GOLPE! Os criminosos usam mensagens assustadoras de compras falsas para te fazer entrar em pânico e ligar para uma central falsa. O banco real nunca vai te pedir para ligar e transferir dinheiro ou dar sua senha para cancelar uma compra."
+            },
+            {
+                message: `<div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg text-lg border border-emerald-100">
+                            <strong>[Notificação de Aplicativo Oficial]</strong>
+                            Sua aposentadoria deste mês está disponível para consulta no aplicativo oficial do <strong>Meu INSS</strong>. Acesse a loja oficial de aplicativos do seu celular (Google Play Store ou Apple App Store) para baixar.
+                          </div>`,
+                isSafe: true,
+                explanation: "Esta orientação é SEGURA! A mensagem te orienta a ir diretamente nas lojas oficiais de aplicativos do seu celular (onde é seguro buscar) em vez de enviar um link azul suspeito para clicar diretamente."
+            },
+            {
+                message: `<div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg text-lg border border-emerald-100">
+                            🚨 PARABÉNS! Você foi o grande sorteado da Campanha de Aniversário e ganhou uma Smart TV de 55 polegadas! 📺✨
+                          </div>
+                          <div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg text-lg border border-emerald-100">
+                            Clique neste link rápido para resgatar seu prêmio agora antes que expire: <u>www.premiosgratis-hoje.com/tv-gratis</u>
+                          </div>`,
+                isSafe: false,
+                explanation: "GOLPE! Prêmios mirabolantes que exigem cliques rápidos são iscas para roubar dados pessoais ou instalar vírus no seu celular. Sempre duvide de prêmios fáceis de sorteios que você não se inscreveu!"
+            },
+            {
+                message: `<div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg text-lg border border-emerald-100">
+                            Oi, tudo bem? Sou o gerente da sua conta bancária. Estamos fazendo uma atualização de segurança obrigatória em nosso sistema de autoatendimento.
+                          </div>
+                          <div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg text-lg border border-emerald-100">
+                            Para evitar o bloqueio do seu cartão de débito e crédito, me envie por aqui sua senha do cartão e o código numérico que você recebeu por SMS no seu celular agora.
+                          </div>`,
+                isSafe: false,
+                explanation: "GOLPE! Absolutamente nenhum gerente de banco ou funcionário legítimo pedirá sua senha por mensagem, tampouco os códigos temporários que você recebe por SMS. Guarde esses segredos a sete chaves!"
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const currentScenario = scenarios[currentQuestionIdx];
+            
+            // Atualiza progresso e placar
+            document.getElementById('game-progress').innerText = `Pergunta: ${currentQuestionIdx + 1} de ${scenarios.length}`;
+            document.getElementById('game-score').innerText = `Acertos: ${score}`;
+            
+            // Atualiza conteúdo
+            document.getElementById('message-body').innerHTML = currentScenario.message;
+            
+            // Esconde feedback e mostra botões de ação
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('action-buttons').classList.remove('hidden');
+        }
+
+        function checkAnswer(userSelectedSafe) {
+            const currentScenario = scenarios[currentQuestionIdx];
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackDesc = document.getElementById('feedback-desc');
+            const actionButtons = document.getElementById('action-buttons');
+            
+            // Se a resposta do usuário corresponde à segurança real do cenário
+            const isCorrect = (userSelectedSafe === currentScenario.isSafe);
+            
+            if (isCorrect) {
+                score++;
+                feedbackTitle.innerText = "⭐ Muito Bem! Você Acertou!";
+                feedbackBox.className = "mt-6 p-5 rounded-xl border-2 bg-green-50 border-green-500 text-green-950";
+            } else {
+                feedbackTitle.innerText = "⚠️ Cuidado! Atenção ao Perigo";
+                feedbackBox.className = "mt-6 p-5 rounded-xl border-2 bg-red-50 border-red-500 text-red-950";
+            }
+            
+            feedbackDesc.innerHTML = currentScenario.explanation;
+            
+            // Atualiza contador de acertos em tempo real
+            document.getElementById('game-score').innerText = `Acertos: ${score}`;
+            
+            // Troca os botões ativos pela explicação
+            actionButtons.classList.add('hidden');
+            feedbackBox.classList.remove('hidden');
+            
+            // Rola suavemente até o feedback para facilitar a leitura no celular
+            feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < scenarios.length) {
+                loadQuestion();
+            } else {
+                showGameResults();
+            }
+        }
+
+        function showGameResults() {
+            const container = document.getElementById('game-container');
+            let ratingMessage = "";
+            let emoji = "🏆";
+            
+            if (score === scenarios.length) {
+                ratingMessage = "Incrível! Você é um verdadeiro mestre da segurança digital. Está muito bem protegido(a)!";
+                emoji = "🏆✨";
+            } else if (score >= 3) {
+                ratingMessage = "Ótimo resultado! Você já conhece bastante, mas é sempre bom continuar atento(a) para não cair em pegadinhas.";
+                emoji = "👏😊";
+            } else {
+                ratingMessage = "Valeu o treino! O importante é errar aqui no jogo para aprender e nunca cair nos golpes na vida real. Leia nossas dicas de ouro novamente!";
+                emoji = "📚👍";
+            }
+
+            container.innerHTML = `
+                <div class="text-center py-8 space-y-6">
+                    <div class="text-6xl">${emoji}</div>
+                    <h3 class="text-3xl font-black text-blue-950">Treino Concluído!</h3>
+                    <p class="text-2xl font-bold text-slate-700">Você acertou <span class="text-blue-600">${score} de ${scenarios.length}</span> situações!</p>
+                    <p class="text-lg text-slate-600 max-w-md mx-auto leading-relaxed">${ratingMessage}</p>
+                    <button onclick="restartGame()" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-black py-4 px-8 rounded-2xl text-xl shadow-md transition-all active:scale-95 inline-flex items-center gap-2 accessible-outline">
+                        <i data-lucide="rotate-ccw" class="w-6 h-6"></i> Jogar de Novo
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function restartGame() {
+            currentQuestionIdx = 0;
+            score = 0;
+            
+            // Restaura o layout padrão do jogo
+            const container = document.getElementById('game-container');
+            container.innerHTML = `
+                <div class="flex justify-between items-center border-b border-slate-200 pb-4 mb-4">
+                    <span class="text-lg font-bold text-slate-600" id="game-progress">Pergunta: 1 de 5</span>
+                    <span class="text-lg font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full" id="game-score">Acertos: 0</span>
+                </div>
+
+                <div id="scenario-box" class="space-y-4 my-4">
+                    <div class="bg-white rounded-xl border shadow-sm max-w-md mx-auto overflow-hidden">
+                        <div class="bg-emerald-600 text-white px-4 py-2 flex items-center justify-between text-sm font-semibold">
+                            <span class="flex items-center gap-1">🟢 WhatsApp de Desconhecido</span>
+                            <span>Agora</span>
+                        </div>
+                        <div class="p-4 space-y-3" id="message-body"></div>
+                    </div>
+                    
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-800 text-center mt-6" id="question-text">
+                        Esta mensagem é segura ou é um golpe?
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6" id="action-buttons">
+                    <button onclick="checkAnswer(false)" class="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xl font-bold py-4 px-6 rounded-2xl shadow-md transition-all active:scale-95 accessible-outline">
+                        <i data-lucide="alert-triangle" class="w-6 h-6"></i> É GOLPE! Perigoso
+                    </button>
+                    <button onclick="checkAnswer(true)" class="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-xl font-bold py-4 px-6 rounded-2xl shadow-md transition-all active:scale-95 accessible-outline">
+                        <i data-lucide="check-circle" class="w-6 h-6"></i> É SEGURO / Confiar
+                    </button>
+                </div>
+
+                <div id="feedback-box" class="hidden mt-6 p-5 rounded-xl border-2 space-y-3">
+                    <h4 class="text-xl font-black" id="feedback-title">Correto!</h4>
+                    <p class="text-lg" id="feedback-desc"></p>
+                    <button onclick="nextQuestion()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl text-lg flex items-center gap-2 mx-auto accessible-outline">
+                        Próxima Pergunta <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+            loadQuestion();
+        }
+
+        // Inicia o jogo no carregamento
+        loadQuestion();
+    </script>
+</body>
+</html>
